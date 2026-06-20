@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Cloud Cost Calculator</title>
+
+<link rel="stylesheet" href="/css/styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="brand">Cloud Cost Estimator</div>
+
+<div class="nav-links">
+<a href="/index.html">Dashboard</a>
+<a href="/calculator.html">Calculator</a>
+<a href="/history.html">History</a>
+<button id="toggleDark" class="btn">Dark</button>
+</div>
+</nav>
+
+<main class="container">
+
+<header class="header">
+<h1>Cost Calculator</h1>
+<p class="subtitle">Estimate EC2, S3 and RDS costs</p>
+</header>
+
+<section class="card form-card">
+
+<form id="estimateForm">
+
+<label>
+Project Name
+<input type="text" id="projectName" required>
+</label>
+
+<fieldset>
+<legend>EC2</legend>
+
+<label>
+Instance Type
+<select id="ec2Type">
+<option value="">-- none --</option>
+<option value="t2.micro">t2.micro</option>
+<option value="t2.small">t2.small</option>
+<option value="t3.medium">t3.medium</option>
+<option value="t3.large">t3.large</option>
+</select>
+</label>
+
+<label>
+Hours
+<input type="number" id="ec2Hours">
+</label>
+
+</fieldset>
+
+<fieldset>
+<legend>S3</legend>
+
+<label>
+Storage (GB)
+<input type="number" id="s3Storage">
+</label>
+
+</fieldset>
+
+<fieldset>
+<legend>RDS</legend>
+
+<label>
+DB Type
+<select id="rdsType">
+<option value="">-- none --</option>
+<option value="db.t3.micro">db.t3.micro</option>
+<option value="db.t3.small">db.t3.small</option>
+</select>
+</label>
+
+<label>
+Hours
+<input type="number" id="rdsHours">
+</label>
+
+</fieldset>
+
+<button type="button" id="calculateBtn" class="btn primary">
+Calculate
+</button>
+
+<button type="button" id="saveBtn" class="btn">
+Save Estimate
+</button>
+
+<button type="button" id="exportPdfBtn" class="btn">
+Export PDF
+</button>
+
+</form>
+
+</section>
+
+<section id="resultCard" class="card result-card" style="display:none">
+
+<h3>Results</h3>
+
+<div class="result-grid">
+<div>EC2:</div>
+<div id="resEc2">$0.00</div>
+
+<div>S3:</div>
+<div id="resS3">$0.00</div>
+
+<div>RDS:</div>
+<div id="resRds">$0.00</div>
+
+<div class="total">Total:</div>
+<div id="resTotal">$0.00</div>
+</div>
+
+<canvas id="breakdownChart"></canvas>
+
+</section>
+
+</main>
+
+<script src="/js/app.js"></script>
+<script src="/js/calculator.js"></script>
+
+</body>
+</html>

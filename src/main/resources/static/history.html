@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Estimate History</title>
+
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="brand">Cloud Cost Estimator</div>
+
+<div class="nav-links">
+<a href="/index.html">Dashboard</a>
+<a href="/calculator.html">Calculator</a>
+<a href="/history.html">History</a>
+<button id="toggleDark" class="btn">Dark</button>
+</div>
+</nav>
+
+<main class="container">
+
+<header class="header">
+<h1>Estimate History</h1>
+</header>
+
+<section class="card">
+
+<input
+type="text"
+id="searchProject"
+placeholder="Project Name">
+
+<input
+type="date"
+id="searchDate">
+
+<button id="searchBtn" class="action-btn search-btn">
+Search
+</button>
+
+<button id="refreshBtn" class="action-btn refresh-btn">
+Refresh
+</button>
+
+<table id="estimatesTable" class="table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>Date</th>
+<th>Total Cost</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</section>
+
+<div id="modal" class="modal" style="display:none">
+<div class="modal-content">
+
+<span id="modalClose"
+class="modal-close">&times;</span>
+
+<h3>Estimate Details</h3>
+
+<div id="modalBody"></div>
+
+</div>
+</div>
+
+</main>
+
+<script src="/js/app.js"></script>
+<script src="/js/history.js"></script>
+
+</body>
+</html>
